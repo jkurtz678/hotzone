@@ -22,32 +22,24 @@
             <label for="friendName" class="block text-sm font-medium text-hotzone-gold mb-2">
               Friend's Name
             </label>
-            <input
-              id="friendName"
-              v-model="formData.friendName"
-              type="text"
-              required
-              placeholder="e.g., Alex"
-              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent"
-            />
+            <input id="friendName" v-model="formData.friendName" type="text" required placeholder="e.g., Alex"
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent" />
           </div>
 
-          <!-- Interests/Hobbies -->
+          <!-- Relationship Type -->
           <div>
-            <label for="interests" class="block text-sm font-medium text-hotzone-gold mb-1">
-              Their Interests or Hobbies
+            <label for="relationship" class="block text-sm font-medium text-hotzone-gold mb-2">
+              Your Relationship
             </label>
-            <p class="text-xs text-gray-400 mb-2">
-              What do you usually talk about? Be specific
-            </p>
-            <textarea
-              id="interests"
-              v-model="formData.interests"
-              required
-              rows="3"
-              placeholder="e.g. rock climbing, science podcasts, true crime documentaries..."
-              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent"
-            ></textarea>
+            <select id="relationship" v-model="formData.relationship" required
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent">
+              <option value="">Select relationship...</option>
+              <option value="close-friend">Close Friend</option>
+              <option value="friend">Friend</option>
+              <option value="acquaintance">Acquaintance</option>
+              <option value="colleague">Colleague</option>
+              <option value="family">Family Member</option>
+            </select>
           </div>
 
           <!-- Conversation Setting -->
@@ -55,12 +47,8 @@
             <label for="setting" class="block text-sm font-medium text-hotzone-gold mb-2">
               Conversation Setting
             </label>
-            <select
-              id="setting"
-              v-model="formData.setting"
-              required
-              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent"
-            >
+            <select id="setting" v-model="formData.setting" required
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent">
               <option value="">Select setting...</option>
               <option value="coffee">Coffee/Cafe</option>
               <option value="dinner">Dinner</option>
@@ -72,35 +60,30 @@
             </select>
           </div>
 
-          <!-- Relationship Type -->
+          <!-- Interests/Hobbies -->
           <div>
-            <label for="relationship" class="block text-sm font-medium text-hotzone-gold mb-2">
-              Your Relationship
+            <label for="interests" class="block text-sm font-medium text-hotzone-gold mb-1">
+              Their Interests or Hobbies
             </label>
-            <select
-              id="relationship"
-              v-model="formData.relationship"
-              required
-              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent"
-            >
-              <option value="">Select relationship...</option>
-              <option value="close-friend">Close Friend</option>
-              <option value="friend">Friend</option>
-              <option value="acquaintance">Acquaintance</option>
-              <option value="colleague">Colleague</option>
-              <option value="family">Family Member</option>
-            </select>
+            <p class="text-xs text-gray-400 mb-2">
+              What do you usually talk about? Be specific
+            </p>
+            <textarea id="interests" v-model="formData.interests" required rows="3"
+              placeholder="e.g. rock climbing, science podcasts, true crime documentaries..."
+              class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-hotzone-red focus:border-transparent"></textarea>
           </div>
 
+
+
           <!-- Submit Button -->
-          <button
-            type="submit"
-            :disabled="loading"
-            class="w-full bg-hotzone-red hover:bg-hotzone-orange disabled:bg-gray-700 text-white font-bold py-3 px-6 rounded-md transition-colors duration-200 text-lg flex items-center justify-center gap-3"
-          >
-            <svg v-if="loading" class="animate-spin -ml-1 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <button type="submit" :disabled="loading"
+            class="w-full bg-hotzone-red hover:bg-hotzone-orange disabled:bg-gray-700 text-white font-bold py-3 px-6 rounded-md transition-colors duration-200 text-lg flex items-center justify-center gap-3">
+            <svg v-if="loading" class="animate-spin -ml-1 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg"
+              fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
             </svg>
             {{ loading ? 'Analyzing the Zone...' : 'How Hot Is The Zone?' }}
           </button>
@@ -199,16 +182,16 @@ Format each pivot ONLY as (with NO other text or labels):
 **When/trigger moment based on their specific interest**: "One concise sentence with hyper-specific Ebola fact"`
 
     // Call proxy API
-    const apiResponse = await fetch('http://localhost:8080/api/claude', {
+    const apiResponse = await fetch('/api/claude', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         model: 'claude-opus-4-5-20251101',
         max_tokens: 1024,
         messages: [{
-          role: 'user',
+          role: "user",
           content: prompt
         }]
       })

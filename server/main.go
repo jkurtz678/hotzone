@@ -210,6 +210,16 @@ func main() {
 	http.HandleFunc("/api/claude", claudeProxyHandler)
 	http.HandleFunc("/health", healthHandler)
 
+	// Determine dist directory path
+	distDir := "./dist"
+	if _, err := os.Stat(distDir); os.IsNotExist(err) {
+		distDir = "../dist"
+	}
+	
+	fmt.Printf("Serving static files from: %s\n", distDir)
+	fs := http.FileServer(http.Dir(distDir))
+	http.Handle("/", fs)
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
