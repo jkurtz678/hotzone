@@ -14,7 +14,7 @@
       </div>
 
       <!-- Form -->
-      <div class="bg-gray-900 rounded-lg p-8 shadow-2xl border border-gray-800">
+      <div class="bg-gray-900 rounded-lg p-4 md:p-8 shadow-2xl border border-gray-800">
         <form @submit.prevent="generateSuggestions" class="space-y-6">
 
           <!-- Friend's Name -->
@@ -95,7 +95,7 @@
         </div>
 
         <!-- Response -->
-        <div v-if="response" class="mt-8 p-6 bg-gray-800 border border-hotzone-teal rounded-md">
+        <div v-if="response" class="mt-8 px-3 py-6 md:p-6 bg-gray-800 border border-hotzone-teal rounded-md">
           <h2 class="text-2xl font-bold text-hotzone-teal mb-4">Your Conversation Starters:</h2>
           <div class="prose prose-invert max-w-none">
             <p class="whitespace-pre-wrap text-gray-200 leading-relaxed" v-html="formattedResponse"></p>
